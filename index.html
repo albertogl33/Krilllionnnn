@@ -81,7 +81,7 @@ label,.lbl{display:block;font-size:13px;font-weight:800;color:var(--mute);margin
 .banner{position:absolute;left:50%;top:14%;transform:translate(-50%,-50%) scale(.6);opacity:0;font:800 clamp(24px,5vw,38px) "Baloo 2";color:var(--sand);z-index:6;white-space:nowrap;text-shadow:0 3px 0 #021627;transition:.25s}
 .banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .turn{margin:14px auto 0;max-width:640px;min-height:92px}
-.turn .ansrow input{font-size:20px;min-height:56px;border-color:var(--sand)}
+.turn .ansrow input{font-size:20px;min-height:56px;border-color:var(--sand)}.turn .ansrow.ready input{border-color:var(--line)}.think{margin-bottom:10px}
 .turn .ansrow .btn{min-height:56px}
 .yt{font:800 22px "Baloo 2";color:var(--sand);text-align:center}
 .think{text-align:center;font-size:18px;padding:14px;border-radius:16px;background:var(--card)}
@@ -203,6 +203,10 @@ function lev(a,b,mx){if(Math.abs(a.length-b.length)>mx)return mx+1;let p=[];for(
 function check(ci,txt){const X=ix(ci),k=norm(txt);if(k.length<2)return -1;let id=X.m.get(k);if(id==null)id=X.m.get(deS(k));if(id!=null)return id;
  if(k.length>=5){const mx=k.length>=9?2:1;let best=-1,bd=mx+1;for(const key of X.keys){if(key.length<4)continue;if(key.startsWith(k)||k.startsWith(key))continue;const d=lev(k,key,mx);if(d<bd){bd=d;best=X.m.get(key)}}return best}return -1}
 /* ---------- art ---------- */
+const BZ=(()=>{try{const W=64,Hh=80,c=document.createElement("canvas");c.width=W;c.height=Hh;const x=c.getContext("2d"),im=x.createImageData(W,Hh);
+ for(let j=0;j<Hh;j++)for(let i=0;i<W;i++){const dx=(i+.5)/W*2-1,dy=(j+.5)/Hh*2-1,r2=dx*dx+dy*dy,f=r2<1?(1-r2):0,k=(j*W+i)*4;im.data[k]=128+127*dx*f;im.data[k+1]=128+127*dy*f;im.data[k+2]=128;im.data[k+3]=255}
+ x.putImageData(im,0,0);return c.toDataURL()}catch(e){return ""}})();
+const EYE=[[64,131,114],[82,140,92],[74,140,101],[62,124,108],[84,128,66],[54,116,98],[56,118,110]];
 function puffSVG(p,pf){let sp="";for(let i=0;i<18;i++)sp+=`<use href="#${p}k" transform="rotate(${i*20})"/>`;
  return `<svg viewBox="-75 -75 150 150" aria-hidden="true"><defs><radialGradient id="${p}g" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#ffcf4a"/><stop offset="1" stop-color="#e48a24"/></radialGradient><path id="${p}k" d="M-6 -37 L0 -56 L6 -37Z"/></defs>
  <ellipse cx="0" cy="60" rx="34" ry="6" fill="#000" opacity=".2"/>
@@ -211,10 +215,12 @@ function puffSVG(p,pf){let sp="";for(let i=0;i<18;i++)sp+=`<use href="#${p}k" tr
  <circle r="41" fill="url(#${p}g)" stroke="#a85f12" stroke-width="3"/>
  <circle id="${p}r" r="41" fill="#ff3b30" opacity="0"/>
  <path d="M-34 10 q-16 4 -14 18 q10 -2 16 -11Z" fill="#f0a53a" stroke="#a85f12" stroke-width="2"/>
- <ellipse rx="31" ry="38" fill="#a85f12"/>
- <use id="${p}f" href="#fc${pf==null?6:pf}" x="-29.5" y="-37" width="59" height="74"/>
- <ellipse id="${p}r2" rx="29.5" ry="37" fill="#ff3b30" opacity="0"/>
- <ellipse rx="30" ry="37.5" fill="none" stroke="#ffd45c" stroke-width="3"/>
+ <g id="${p}fg"><ellipse rx="31" ry="38" fill="#a85f12"/>
+ <clipPath id="${p}cp"><ellipse rx="29.5" ry="37"/></clipPath><g clip-path="url(#${p}cp)"><g filter="url(#${p}bz)"><use id="${p}f" href="#fc${pf==null?6:pf}" x="-29.5" y="-37" width="59" height="74"/></g>
+ <ellipse id="${p}r2" rx="29.5" ry="37" fill="#ff2a14" opacity="0" style="mix-blend-mode:multiply"/></g>
+ <g id="${p}br" opacity="0" stroke="#2a160c" stroke-width="4.2" stroke-linecap="round" fill="none"><path id="${p}bl" d="M0 0"/><path id="${p}bR" d="M0 0"/></g>
+ <ellipse rx="30" ry="37.5" fill="none" stroke="#ffd45c" stroke-width="3"/></g>
+ <filter id="${p}bz" x="-35" y="-42" width="70" height="84" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse"><feImage href="${BZ}" x="-29.5" y="-37" width="59" height="74" preserveAspectRatio="none" result="m"/><feDisplacementMap id="${p}dm" in="SourceGraphic" in2="m" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>
  </svg>`}
 function av(b){const i=num(b,0,5,0),B=BUD[i];
  return `<svg viewBox="-46 -42 104 84" aria-hidden="true"><path d="M32 0 L56 -20 Q50 0 56 20Z" fill="${B.c}" stroke="${B.d}" stroke-width="2.5" stroke-linejoin="round"/><path d="M-6 -30 Q14 -48 32 -14Z" fill="${B.d}"/><ellipse cx="16" rx="26" ry="21" fill="${B.c}" stroke="${B.d}" stroke-width="2.5"/><path d="M24 -9 q5 6 0 12 M33 -7 q5 6 0 12" stroke="${B.d}" stroke-width="2" fill="none" opacity=".7"/><ellipse cx="-12" rx="31.5" ry="38.5" fill="${B.d}"/><use href="#fc${i}" x="-41.5" y="-37" width="59" height="74"/><ellipse cx="-12" rx="29.5" ry="37" fill="none" stroke="${B.c}" stroke-width="3.5"/><path d="M14 10 q14 0 16 14 q-12 1 -18 -7Z" fill="${B.d}" stroke="${B.c}" stroke-width="1.5"/></svg>`}
@@ -292,7 +298,7 @@ function hostTick(){if(!S)return;const t=now();const mp=P(me.pid);if(mp){mp.seen
  if(dirty||t-H.lastPub>1000)pub()}
 function alive(){return S.players.filter(p=>p.alive)}
 function nextAlive(pid){const L=S.players;let i=L.findIndex(p=>p.pid===pid);for(let k=1;k<=L.length;k++){const q=L[(i+k)%L.length];if(q.alive)return q.pid}return pid}
-function newFuse(){const tot=Math.round(rnd(10,30)*1000);H.fuseEnd=now()+tot;S.fuseTotal=tot}
+function newFuse(){const m=(S.set.minTurn||8)*1000,tot=Math.round(rnd(m,m*2));H.fuseEnd=now()+tot;S.fuseTotal=tot}
 function newCat(){let ci,g=0;do{ci=Math.floor(Math.random()*CATS.length);g++}while(S.recent.includes(ci)&&g<50);S.recent.push(ci);if(S.recent.length>10)S.recent.shift();
  S.cat=ci;S.catSeq++;S.used=[];S.log=[];S.catTotal=S.set.clock*1000;H.catEnd=now()+S.catTotal}
 function startGame(){const r=S.players.filter(p=>p.ready||p.bot);if(r.length<2)return;
@@ -312,7 +318,7 @@ function onAns(p,a){if(S.phase!=="play"||p.pid!==S.holder)return;const nonce=Str
  p.points+=pts;p.answers++;if(!p.best||pts>p.best.pts)p.best={w:e.w,pts};
  let heart=false;const m=Math.floor(p.points/S.set.bonus);if(m>p.ms){p.ms=m;if(p.hearts<S.set.cap){p.hearts++;heart=true}}
  setLast({k:"ok",pid:p.pid,txt:e.w,pts,tier:e.tier,nonce,heart});
- S.holder=nextAlive(p.pid);S.turnId++;H.bot=null;const t=now(),rem=H.fuseEnd-t,min=S.set.minTurn*1000;if(rem<min){S.fuseTotal+=min-rem;H.fuseEnd=t+min}
+ S.holder=nextAlive(p.pid);S.turnId++;H.bot=null;newFuse();
  if(S.used.length>=ix(S.cat).en.length)newCat();dirty=true}
 function onAction(a){if(!S||!a||typeof a.pid!=="string"||a.pid.length>20)return;const t=now();let p=P(a.pid);
  if(a.t==="hi"){const name=clean(a.name)||"Guest",b=num(a.buddy,0,5,0);if(!p){p=addP(a.pid,name,b,false,S.phase!=="lobby");dirty=true}else if(p.name!==name||p.buddy!==b){p.name=name;p.buddy=b;dirty=true}if(!p.conn){p.conn=true;dirty=true}}
@@ -352,7 +358,7 @@ function boom(){const pf=$("#puff"),st=$("#stage");if(!pf||!st)return;pf.classLi
 function render(){const want=!S?(joining?"wait":"home"):S.phase==="lobby"?"lobby":"game";
  if(want!==screen){screen=want;view.innerHTML=TPL[want]();if(BIND[want])BIND[want]()}
  $("#hleave").hidden=!(S||joining);if(UPD[want])UPD[want]()}
-const HOW=`<ol class="how"><li>Everyone sits in a ring. One player holds the puffer.</li><li>Type an answer that fits the category and press Enter. If it's valid and new, the puffer swims to the next player.</li><li>The fuse keeps burning between turns — it never resets, but each holder gets at least a few seconds.</li><li>Holding it when it pops costs a heart. Rare answers score more; every ${600} points wins a heart back.</li><li>Last fish floating wins.</li></ol>`;
+const HOW=`<ol class="how"><li>Everyone sits in a ring. One player holds the puffer.</li><li>Type an answer that fits the category and press Enter. If it's valid and new, the puffer swims to the next player.</li><li>The fuse restarts for every player, and the puffer swells and gets angrier as it burns.</li><li>You can type your next answer while others play, then fire it off the moment it's your turn.</li><li>Holding it when it pops costs a heart. Rare answers score more; every ${600} points wins a heart back.</li><li>Last fish floating wins.</li></ol>`;
 const TPL={
 home:()=>`<section class="band"><div class="hero"><div class="heroart">${puffSVG("h")}</div><div><h1>Fugu Fuse</h1><p class="lede">The hot-potato category game for friends. Name an answer, pass the puffer, and don't be holding it when it pops.</p></div></div>
 <div class="homegrid"><div class="panel"><label for="nm">Nickname</label><input id="nm" maxlength="16" autocomplete="off"><div class="lbl" style="margin-top:14px">Buddy</div><div id="buds" class="buds"></div></div>
@@ -382,15 +388,16 @@ lobby(){$("#copy").onclick=()=>{const u=location.href.split("#")[0]+"#"+code,t=`
  $("#ready").onclick=()=>{const p=P(me.pid);act({t:"ready",v:!(p&&p.ready)})};
  $("#start").onclick=()=>{if(isHost)startGame()};
  $("#plist").onclick=e=>{const b=e.target.closest("[data-kick]");if(b&&isHost){S.players=S.players.filter(p=>p.pid!==b.dataset.kick);pub()}};
- const F=[["seats","Seats",[...Array(15)].map((_,i)=>i+2)],["hearts","Starting hearts",[...Array(10)].map((_,i)=>i+1)],["cap","Heart cap",[...Array(10)].map((_,i)=>i+1)],["bonus","Points per bonus heart",[50,100,200,300,400,500,600,800,1000,1500,2000,3000,5000]],["minTurn","Minimum turn (s)",[...Array(13)].map((_,i)=>i+3)],["clock","Category clock (s)",[30,45,60,75,90,105,120]],["bots","Practice BOTs",[0,1]],["pf","Puffer face",[7,0,1,2,3,4,5,6]]];
- $("#sets").innerHTML=F.map(([k,l,o])=>`<label for="s_${k}" style="margin:0">${l}</label><select id="s_${k}" data-k="${k}">${o.map(v=>`<option value="${v}">${k==="bots"?(v?"On":"Off"):k==="pf"?(v===7?"Puffer photo":v===6?"Whoever holds it":BUD[v].n+"'s face"):v}</option>`).join("")}</select>`).join("");
+ const F=[["seats","Seats",[...Array(15)].map((_,i)=>i+2)],["hearts","Starting hearts",[...Array(10)].map((_,i)=>i+1)],["cap","Heart cap",[...Array(10)].map((_,i)=>i+1)],["bonus","Points per bonus heart",[50,100,200,300,400,500,600,800,1000,1500,2000,3000,5000]],["minTurn","Fuse per turn (s)",[...Array(13)].map((_,i)=>i+3)],["clock","Category clock (s)",[30,45,60,75,90,105,120]],["bots","Practice BOTs",[0,1]],["pf","Puffer face",[7,0,1,2,3,4,5,6]]];
+ $("#sets").innerHTML=F.map(([k,l,o])=>`<label for="s_${k}" style="margin:0">${l}</label><select id="s_${k}" data-k="${k}">${o.map(v=>`<option value="${v}">${k==="bots"?(v?"On":"Off"):k==="minTurn"?v+"–"+v*2:k==="pf"?(v===7?"Puffer photo":v===6?"Whoever holds it":BUD[v].n+"'s face"):v}</option>`).join("")}</select>`).join("");
  $("#sets").onchange=e=>{const k=e.target.dataset.k;if(!isHost||!k)return;let v=+e.target.value;if(k==="bots")v=!!v;S.set[k]=v;if(S.set.pf==null)S.set.pf=7;if(S.set.hearts>S.set.cap)S.set.hearts=S.set.cap;if(k==="bots"&&!v)S.players=S.players.filter(p=>!p.bot);pub()};
  $("#botrow").onclick=e=>{if(!isHost)return;if(e.target.id==="addbot"&&S.players.filter(p=>p.ready||p.bot).length<S.set.seats)addBot();if(e.target.id==="rmbot"){const b=[...S.players].reverse().find(p=>p.bot);if(b){S.players=S.players.filter(p=>p!==b);pub()}}};
  newWarm(false);$("#wskip").onclick=()=>newWarm(true);
  $("#wf").onsubmit=e=>{e.preventDefault();const i=$("#win"),f=$("#wfb"),v=i.value.trim();if(!v)return;const id=check(warm.ci,v);
   if(id<0){f.textContent=`“${v}” isn't on our list`;f.className="fb no";SFX.bad()}else if(warm.used.includes(id)){f.textContent="Already tried that one";f.className="fb no"}else{const en=ix(warm.ci).en[id];warm.used.push(id);f.textContent=`✓ ${en.w} — ${TN[en.tier]}, ${PTS[en.tier]} pts`;f.className="fb ok";SFX.pass();i.value=""}}},
 game(){const t=$("#turn");t.addEventListener("submit",e=>{e.preventDefault();submit()});
- let tt=0;t.addEventListener("input",e=>{if(e.target.id!=="ans")return;clearTimeout(tt);tt=setTimeout(()=>send("a",{t:"type",pid:me.pid,text:e.target.value.slice(0,40)}),120)});
+ let tt=0;t.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ans"&&S&&S.holder!==me.pid){e.preventDefault();const f=$("#fb");if(f&&e.target.value.trim()){f.textContent="Ready — press Enter again when it is your turn";f.className="fb"}}});
+ t.addEventListener("input",e=>{if(e.target.id!=="ans"||!S||S.holder!==me.pid)return;clearTimeout(tt);tt=setTimeout(()=>send("a",{t:"type",pid:me.pid,text:e.target.value.slice(0,40)}),120)});
  $("#stage").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const r=b.dataset.r;
   if(r==="again"&&isHost)again();else if(r==="leave")leaveRoom();else if(r==="copy"){const tx=resText();try{navigator.clipboard.writeText(tx).then(()=>toast("Result copied"),()=>toast("Couldn't copy"))}catch(er){toast("Couldn't copy")}}})}};
 function newWarm(user){let c;do{c=Math.floor(Math.random()*CATS.length)}while(c===warm.ci&&user);warm={ci:c,used:[]};const w=$("#wcat");if(w)w.textContent=CATS[c].n;const f=$("#wfb");if(f){f.textContent="";f.className="fb"}}
@@ -415,15 +422,17 @@ game(){const ring=S.players.filter(p=>!p.spec),n=ring.length;let mi=ring.findInd
  updTurn(false);
  const r=$("#res");if(S.phase==="over"){if(r.hidden||r.dataset.k!==String(S.lastId)){r.dataset.k=S.lastId;r.innerHTML=resHTML();r.hidden=false}}else r.hidden=true}};
 let turnKey="";
-function updTurn(force){const t=$("#turn");if(!t||!S)return;const mp=P(me.pid),mine=S.holder===me.pid&&S.phase==="play";
- const key=[S.phase,S.holder,mine,!!pend,mp&&mp.alive,mp&&mp.spec].join("|");if(key===turnKey&&!force)return;turnKey=key;
- if(S.phase!=="play"){t.innerHTML="";return}
- if(mine){const keep=$("#ans")?$("#ans").value:"";t.innerHTML=`<div class="yt">Your turn — name one!</div><form class="ansrow" autocomplete="off"><input id="ans" maxlength="40" placeholder="Type an answer…" aria-label="Your answer" ${pend?"disabled":""}><button class="btn sand big" ${pend?"disabled":""}>${pend?"Checking…":"Pass it"}</button></form><div id="fb" class="fb"></div>`;
-  const i=$("#ans");i.value=pend?pend.text:keep;if(fbMsg){const f=$("#fb");f.textContent=fbMsg;f.className="fb no"}if(!pend){i.focus();i.select()}return}
- const h=P(S.holder);const note=mp&&mp.spec?"You're watching this game — you'll get a seat next round.":mp&&!mp.alive?"You're out — cheer from the reef.":"";
- t.innerHTML=`<div class="think"><b>${esc(h?h.name:"")}</b> is holding the puffer…<span id="draft" class="draft"></span>${note?`<span class="note">${note}</span>`:""}</div>`;
- if(draft.pid===S.holder)$("#draft").textContent=draft.text}
-function submit(){const i=$("#ans");if(!i||pend||S.holder!==me.pid)return;const v=i.value.trim();if(!v)return;ac();pend={nonce:rid(),text:v.slice(0,40),at:now(),tries:1};updTurn(true);act({t:"ans",text:pend.text,nonce:pend.nonce})}
+function updTurn(force){const t=$("#turn");if(!t||!S)return;const mp=P(me.pid),play=S.phase==="play",mine=play&&S.holder===me.pid,can=play&&!!mp&&mp.alive&&!mp.spec;
+ if(!$("#tstat",t)){t.innerHTML=`<div id="tstat"></div><form class="ansrow" id="af" autocomplete="off" hidden><input id="ans" maxlength="40" autocomplete="off" aria-label="Your answer"><button class="btn sand big" id="abtn">Pass it</button></form><div id="fb" class="fb"></div>`}
+ const key=[S.phase,S.holder,mine,!!pend,can,S.turnId].join("|");if(key===turnKey&&!force)return;turnKey=key;
+ const st=$("#tstat"),f=$("#af"),i=$("#ans"),bt=$("#abtn"),fb=$("#fb");f.hidden=!can;fb.textContent=fbMsg;fb.className=fbMsg?"fb no":"fb";
+ if(!play)st.innerHTML="";
+ else if(mine)st.innerHTML='<div class="yt">Your turn — name one!</div>';
+ else{const h=P(S.holder),note=mp&&mp.spec?"You're watching this game — you'll get a seat next round.":mp&&!mp.alive?"You're out — cheer from the reef.":"Type your next answer now so it's ready.";
+  st.innerHTML=`<div class="think"><b>${esc(h?h.name:"")}</b> is holding the puffer…<span id="draft" class="draft"></span><span class="note">${note}</span></div>`;if(draft.pid===S.holder)$("#draft").textContent=draft.text}
+ if(can){i.disabled=!!pend;bt.disabled=!mine||!!pend;bt.textContent=pend?"Checking…":mine?"Pass it":"Wait…";bt.className="btn big "+(mine?"sand":"ghost");f.classList.toggle("ready",!mine);
+  i.placeholder=mine?"Type an answer…":"Type ahead for your turn…";if(pend)i.value=pend.text;if(mine&&!pend){i.focus();try{const L=i.value.length;i.setSelectionRange(L,L)}catch(e){}}}}
+function submit(){const i=$("#ans");if(!i||pend)return;if(S.holder!==me.pid||S.phase!=="play"){if(i.value.trim()){const f=$("#fb");if(f){f.textContent="Ready — press Enter again when it is your turn";f.className="fb"}}return}const v=i.value.trim();if(!v)return;ac();pend={nonce:rid(),text:v.slice(0,40),at:now(),tries:1};updTurn(true);act({t:"ans",text:pend.text,nonce:pend.nonce})}
 function order(){return S.players.filter(p=>!p.spec).sort((a,b)=>(b.alive-a.alive)||(b.outAt-a.outAt)||(b.points-a.points))}
 function resHTML(){const o=order(),w=P(S.winner);
  return `<div class="panel"><h2 style="font-size:28px">${w?esc(w.name)+" is the last fish floating!":"Game over"}</h2><ol>${o.map((p,i)=>`<li><span class="pl">${i+1}</span>${av(p.buddy)}<span class="ri"><b>${esc(p.name)}${p.pid===me.pid?" (you)":""}</b><span>${+p.points||0} pts · ${+p.answers||0} answers${p.best?" · best: "+esc(p.best.w):""}</span></span></li>`).join("")}</ol>
@@ -439,7 +448,12 @@ function loop(){requestAnimationFrame(loop);if(screen!=="game"||!S)return;const 
  const fl=S.phase==="play"?Math.max(0,fuseEndL-t):0,sw=S.phase==="play"?Math.min(1,Math.max(0,1-fl/(S.fuseTotal||20000))):0;
  const pin=$("#puff .pin");if(!pin)return;const sc=.72+sw*.9;pin.style.transform=`translate(-50%,-50%) scale(${sc.toFixed(3)})`;
  const s=$("#ps");if(s)s.setAttribute("transform",`scale(${(.8+sw*.45).toFixed(3)})`);const r=$("#pr");if(r)r.setAttribute("opacity",(Math.max(0,(sw-.5)/.5)*.55).toFixed(2));
- const r2=$("#pr2");if(r2)r2.setAttribute("opacity",(Math.max(0,(sw-.6)/.4)*.3).toFixed(2));const pfu=$("#pf");if(pfu){const pv=num(S.set&&S.set.pf,0,7,7),hp=P(S.holder);const fi=pv===7?6:pv===6?(hp?num(hp.buddy,0,5,0):6):pv;const hr="#fc"+fi;if(pfu.getAttribute("href")!==hr)pfu.setAttribute("href",hr)}
+ const ang=Math.min(1,Math.max(0,(sw-.25)/.55)),r2=$("#pr2");if(r2)r2.setAttribute("opacity",(Math.min(1,Math.max(0,(sw-.2)/.7))*.62).toFixed(2));
+ const fg=$("#pfg");if(fg)fg.setAttribute("transform",`scale(${(1+sw*.3).toFixed(3)},${(1+sw*.06).toFixed(3)})`);
+ const dm=$("#pdm");if(dm)dm.setAttribute("scale",(-sw*26).toFixed(1));
+ const br=$("#pbr");if(br)br.setAttribute("opacity",ang.toFixed(2));const pfu=$("#pf");if(pfu){const pv=num(S.set&&S.set.pf,0,7,7),hp=P(S.holder);const fi=pv===7?6:pv===6?(hp?num(hp.buddy,0,5,0):6):pv;const hr="#fc"+fi;if(pfu.getAttribute("href")!==hr)pfu.setAttribute("href",hr);
+  const e=EYE[fi],X=v=>(-29.5+v*.295).toFixed(1),Y=v=>(-37+v*.296).toFixed(1),dip=2+ang*5,w=17;
+  const bl=$("#pbl"),bR=$("#pbR");if(bl){bl.setAttribute("d",`M${X(e[0]-w)} ${Y(e[2]-12-ang*3)} Q${X(e[0])} ${Y(e[2]-12)} ${X(e[0]+w*.7)} ${Y(e[2]-6+dip*2)}`);bR.setAttribute("d",`M${X(e[1]+w)} ${Y(e[2]-12-ang*3)} Q${X(e[1])} ${Y(e[2]-12)} ${X(e[1]-w*.7)} ${Y(e[2]-6+dip*2)}`)}}
  $("#puff").classList.toggle("shake",S.phase==="play"&&fl<2500&&fl>0);
  if(S.phase==="play"&&fl>0){const iv=650-sw*520;if(t-lastTick>iv){lastTick=t;SFX.tick(sw)}}}
 requestAnimationFrame(loop);
